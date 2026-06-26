@@ -4,7 +4,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
 }
 
 model User {
@@ -84,6 +84,7 @@ model PlaylistSong {
 
   @@id([playlistId, songId])
   @@index([playlistId, position])
+  @@index([songId])
 }
 
 model LikedSong {
